@@ -62,7 +62,7 @@ type person struct {
 
 ```
 
-### Go Pointers: Reference VS Value
+## Go Pointers: Reference VS Value
 
 In Go, due how slices and other data structures are implemented based on pointers, there is an important thing to take into account when working with primitive types:
 
