@@ -93,6 +93,7 @@ Interfaces is a contract to help organizing code while implementing common softw
 
 1. Bots: Two different bots are expected, the spanish and the english one. Both of them must print greetings in each their language
 2. HTTP: Here, the `io.Writer` interface must be custom implemented writing in the standard output the value return by a url given by param
+3. Shapes: Two different shapes are implemented: triangle and square. Shape interface defines a printArea function that calculates the area of the different interface implementations.
 
 ## Author
 
