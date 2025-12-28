@@ -99,7 +99,7 @@ Interfaces is a contract to help organizing code while implementing common softw
 
 This section aims to use the two main concepts of concurrency in Go.
 
-**Concurrency** means having multiple threads executing a piece of code until it blocks ibn *ONLY ONE CORE*, then another one is picked up and work on.
+**Concurrency** means having multiple threads executing a piece of code until it blocks in *ONLY ONE CORE*, then another one is picked up and work on.
 
 **Parallelism** means having multiple threads executing at the SAME TIME in *SEVERAL CORES*. It requires multiples CPUs in the system.
 
@@ -111,7 +111,7 @@ This section aims to use the two main concepts of concurrency in Go.
 ![alt text](./img/channels.png)
 
 
-As a channel is like a *text messaging broker* it needs to send data.
+Think in channel like a *text messaging broker* which needs to send data.
 ![alt text](./img/channels_sending_data.png)
 
 
