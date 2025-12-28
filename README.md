@@ -95,6 +95,45 @@ Interfaces is a contract to help organizing code while implementing common softw
 2. HTTP: Here, the `io.Writer` interface must be custom implemented writing in the standard output the value return by a url given by param
 3. Shapes: Two different shapes are implemented: triangle and square. Shape interface defines a printArea function that calculates the area of the different interface implementations.
 
+## Channels and Go Routines
+
+This section aims to use the two main concepts of concurrency in Go.
+
+**Concurrency** means having multiple threads executing a piece of code until it blocks ibn *ONLY ONE CORE*, then another one is picked up and work on.
+
+**Parallelism** means having multiple threads executing at the SAME TIME in *SEVERAL CORES*. It requires multiples CPUs in the system.
+
+**Go routines** is how to create a multi threading program. By default, Go tries to use only one core, meaning the scheduler runs one routine until it finishes or makes a blocking call (like http call). However, the scheduler runs one thread on each logical core if the system provides that. See image bellow
+
+![alt text](./img/go_routines.png)
+
+**Channels** is the way how the different go routines communicates in between the main go channel (main program). It is the only way to communicate. They can be implemented as any type, but cannot mix type returned. See image bellow
+![alt text](./img/channels.png)
+
+
+As a channel is like a *text messaging broker* it needs to send data.
+![alt text](./img/channels_sending_data.png)
+
+
+### Requirements
+
+1. Web Status Checker: Using http request, the program must check different websites. See [channel.go](./channel.go)
+
+## Anonymous Functions: Function Literals
+
+Like in other language, Go provides a way to define anonymous functions called `Function Literals`
+
+```go
+
+for l := range c {
+	go func(link string) {
+		time.Sleep(5 * time.Second)
+		checkLink(link, c)
+	}(l)
+}
+
+```
+
 ## Author
 
 * javigs82 [github](https://github.com/javigs82/)
